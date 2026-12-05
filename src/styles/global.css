@@ -242,7 +242,9 @@ body {
 
 /* ——— scroll-reveal ——— */
 
-.reveal {
+/* Gated on [data-js] like the blur-up placeholder: with JS off nothing adds
+   .is-visible, so an ungated opacity: 0 would hide the whole page. */
+[data-js] .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
@@ -255,9 +257,13 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Same specificity as the gated base rule above, and later in the file,
+     so it wins: reduced motion shows every section at once, no fade. */
+  [data-js] .reveal,
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
   .reveal.is-visible {
     opacity: 1;

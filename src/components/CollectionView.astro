@@ -60,7 +60,10 @@ const plateMeta = activeCat
     </nav>
     <h1 class="plate-title" data-collection-title>{heading}</h1>
     <p class="plate-meta mono" data-plate-meta>{plateMeta}</p>
-    <p class="collection-desc" data-collection-desc>{headDesc}</p>
+    <!-- Hidden unless the collection states one: the switcher script hides the
+         generic fallback the moment it runs, so shipping it visible would
+         flash a line of copy and then drop it on every load. -->
+    <p class="collection-desc" data-collection-desc hidden={!activeCat?.description}>{headDesc}</p>
   </header>
   <nav class="pill-nav" aria-label="Collections" data-cat-nav hidden={active !== 'all'}>
     <button type="button" class={`pill ${activeCat === null ? 'is-active' : ''}`} data-cat-filter="all" aria-pressed={activeCat === null}>

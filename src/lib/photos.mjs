@@ -42,6 +42,21 @@ async function imageFiles(dir) {
   return out;
 }
 
+// Standardize known models, acronyms, and places. Shared with prettyKey so a
+// folder name ("rca f t33") reads the same wherever it is labelled — the
+// series pill, the detail page, and the hero badge.
+function standardizeNames(s) {
+  return s
+    .replace(/\bf\s*16\b/gi, 'F-16')
+    .replace(/\bf\s*18\b/gi, 'F-18')
+    .replace(/\bf\s*22\b/gi, 'F-22')
+    .replace(/\bcmv\s*22\b/gi, 'CMV-22')
+    .replace(/\brca\s*f\s*t\s*33\b/gi, 'RCAF T-33')
+    .replace(/\bcn\s*tower\b/gi, 'CN Tower')
+    .replace(/\bbig\s*surf?\b/gi, 'Big Sur')
+    .replace(/\bcostline\b/gi, 'Coastline');
+}
+
 // `numberTrailing` is off for folder names: a trailing digit there ("Edge 540")
 // is part of the model name, not a sequence number.
 function titleFromName(name, numberTrailing = true) {
@@ -54,16 +69,7 @@ function titleFromName(name, numberTrailing = true) {
   // Replace underscores and hyphens with spaces
   s = s.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-  // Standardize known models, acronyms, and places
-  s = s
-    .replace(/\bf\s*16\b/gi, 'F-16')
-    .replace(/\bf\s*18\b/gi, 'F-18')
-    .replace(/\bf\s*22\b/gi, 'F-22')
-    .replace(/\bcmv\s*22\b/gi, 'CMV-22')
-    .replace(/\brca\s*f\s*t\s*33\b/gi, 'RCAF T-33')
-    .replace(/\bcn\s*tower\b/gi, 'CN Tower')
-    .replace(/\bbig\s*surf?\b/gi, 'Big Sur')
-    .replace(/\bcostline\b/gi, 'Coastline');
+  s = standardizeNames(s);
 
   const words = s.split(' ').map((word) => {
     if (/^[Ff]-\d+/.test(word) || (/^[A-Z0-9-]+$/.test(word) && word.length > 1 && !/^\d+$/.test(word))) {
@@ -93,10 +99,14 @@ export function prettyKey(key) {
   // Folder names are often already nicely cased ("F-18 Hornet") — keep that.
   // Only tidy names that are fully lowercase ("northern cardinal").
   if (/[A-Z]/.test(key)) return key;
-  return key
-    .split(/[\s\-_]+/)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
+  // Capitalize first, then standardize: the normalizer's own hyphens
+  // ("RCAF T-33", "F-18") must survive into the joined name.
+  return standardizeNames(
+    key
+      .split(/[\s\-_]+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ')
+  );
 }
 
 // Rendition dimensions, written by scripts/build-renditions.mjs, so every

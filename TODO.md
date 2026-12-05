@@ -47,7 +47,7 @@
 
 ## Phase 8 — Launch & Deployment
 - [ ] Final owner acceptance test (dev server: `npm run dev`)
-- [ ] OG image + social metadata (title, description, Twitter card)
+- [x] OG image + social metadata (title, description, Twitter card) — `public/og.jpg`, a 2×2 contact sheet of the four hero prints, wired into every page's head
 - [ ] Domain configuration + deploy (GitHub Pages / Netlify / Cloudflare Pages)
 
 ## Later ideas (not scheduled)

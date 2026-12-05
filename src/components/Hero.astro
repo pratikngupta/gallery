@@ -291,7 +291,11 @@ const firstSlide = slides[0];
       else if (!paused && !skipSlideshow) startTimer();
     });
 
-    document.addEventListener('astro:before-swap', stopTimer);
+    // Stop the timer before a view transition swaps the page out. Registered
+    // once per document and dispatched onto the live showcase, the same
+    // pattern as hero:visibility — a per-setup document listener would
+    // accumulate one closure per navigation.
+    showcase.addEventListener('hero:before-swap', stopTimer);
   }
 
   setupHeroShowcase();
@@ -304,6 +308,11 @@ const firstSlide = slides[0];
     document.addEventListener('visibilitychange', () => {
       document.querySelectorAll('[data-hero-showcase]').forEach((sc) => {
         sc.dispatchEvent(new CustomEvent('hero:visibility', { detail: { hidden: document.hidden } }));
+      });
+    });
+    document.addEventListener('astro:before-swap', () => {
+      document.querySelectorAll('[data-hero-showcase]').forEach((sc) => {
+        sc.dispatchEvent(new CustomEvent('hero:before-swap'));
       });
     });
   }
