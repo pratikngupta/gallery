@@ -96,13 +96,16 @@ const plateMeta = activeCat
         </nav>
       ))
   }
+  {/* 'all' is not a category key — PhotoMasonry must receive null so the
+      whole wall ships visible (JS-off, crawlers); passing 'all' would hide
+      every tile until the switcher script runs. */}
   {
     photos.length === 0 ? (
       <p class="collection-empty">
         {emptyMessage ?? 'No photographs yet — drop images into src/photos/ and rebuild.'}
       </p>
     ) : (
-      <PhotoMasonry photos={photos} activeCat={active} />
+      <PhotoMasonry photos={photos} activeCat={active === 'all' ? null : active} />
     )
   }
   <script>

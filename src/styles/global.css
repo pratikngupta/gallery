@@ -756,6 +756,19 @@ body {
   border-color: var(--text);
 }
 
+/* 8.8px of visible dot, 24px of hit area — the WCAG 2.5.8 minimum, added
+   invisibly so the row keeps its rhythm. Neighbours sit ~19px centre-to-
+   centre, so a 24px box never reaches the next dot's centre. */
+.hero-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
 .hero-dot.is-active {
   border-color: var(--text);
   background: var(--accent);

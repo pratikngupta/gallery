@@ -265,7 +265,13 @@ const firstSlide = slides[0];
       showcase.addEventListener('mouseleave', startTimer);
       showcase.addEventListener('focusin', stopTimer);
       showcase.addEventListener('focusout', startTimer);
-      reducedMotion.addEventListener('change', () => (paused ? stopTimer() : startTimer()));
+      // The MediaQueryList outlives the element: after a view transition
+      // swaps the hero out, this listener would still fire and could restart
+      // a timer on a detached deck. Guard on the live node.
+      reducedMotion.addEventListener('change', () => {
+        if (!showcase.isConnected) return;
+        paused ? stopTimer() : startTimer();
+      });
 
       startTimer();
     } else {

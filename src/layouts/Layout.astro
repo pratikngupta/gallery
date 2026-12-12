@@ -295,7 +295,9 @@ const {
           observer.observe(el);
           // If the element is already intersecting when we add the observer,
           // the callback may not fire synchronously — check immediately.
-          if (observer.takeRecords().length > 0 || el.classList.contains('is-visible')) return;
+          // (No takeRecords() here: it would drain the observer's queue and
+          // eat the initial observation, leaving an in-view section hidden.)
+          if (el.classList.contains('is-visible')) return;
           // Fallback: if the element's bounding client rect is mostly visible,
           // reveal it immediately.
           const rect = el.getBoundingClientRect();

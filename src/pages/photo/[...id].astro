@@ -246,7 +246,15 @@ const wall = related.map((id) => withUrls(byId.get(id)));
       else if (path === '/about/') label = 'About';
       else if (path === '/collections' || path === '/collections/') label = 'Gallery';
       else if (path.startsWith('/collections/')) {
-        label = (path.split('/')[2] || '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+        // The pathname segment is percent-encoded ("Street%20Photography");
+        // decode it before casing, or the chip shows the escape sequence.
+        let seg = path.split('/')[2] || '';
+        try {
+          seg = decodeURIComponent(seg);
+        } catch {
+          // malformed escape — keep the raw segment
+        }
+        label = seg.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
       }
       if (!label) return;
       document.querySelectorAll('[data-back-to]').forEach((chip) => {

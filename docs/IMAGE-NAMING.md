@@ -126,7 +126,8 @@ birds/American white pelicans/IMG_9617.jpg → "American White Pelicans"
 The folder name runs through the same normalization (Step 3 below) but its trailing digits are kept as-is — `aircraft/Edge 540/IMG_0950.jpg` → "Edge 540", not "Edge #540". If several generic files in one folder would share a title, the later ones are numbered in scan order: the second `IMG_1401` → "Diamond Generations #01". A `title:` sidecar still overrides everything.
 
 ### Step 1: Strip cover tags
-The words `coverart`, `cover`, `featured` are removed from the filename.
+The words `coverart`, `cover`, `featured`, `hero` are removed from the filename —
+`hero` is a selection tag like `featured`, not part of the print's name.
 
 ```
 cover-bird.jpg → "bird"
@@ -172,6 +173,7 @@ f_16_falcon_1 → "f 16 falcon 1"
 | `cover-bird.jpg` | `Bird` |
 | `toronto-skyline-featured.jpeg` | `Toronto Skyline` |
 | `f_22_raptor_7.jpg` | `F-22 Raptor #07` |
+| `f_22_raptor_9-hero.jpg` | `F-22 Raptor #09` |
 | `chicago-John-Hancock-Center.jpeg` | `Chicago John Hancock Center` |
 | `IMG_9092.jpg` (in `wildlife/squirrel/`) | `Squirrel` |
 | `IMG_1401.jpg` (in `aircraft/Diamond Generations/`, 2nd generic file) | `Diamond Generations #01` |

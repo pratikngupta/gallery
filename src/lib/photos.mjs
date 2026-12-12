@@ -64,6 +64,10 @@ function titleFromName(name, numberTrailing = true) {
     .replace(/\bcoverart\b/gi, ' ')
     .replace(/\bcover\b/gi, ' ')
     .replace(/\bfeatured\b/gi, ' ')
+    // 'hero' is a selection tag like 'featured' — it picks the home showcase,
+    // it is not part of the print's name ("IMG_0907-featured-hero" → "Sparrows",
+    // not "IMG 0907 Hero").
+    .replace(/\bhero\b/gi, ' ')
     .trim();
 
   // Replace underscores and hyphens with spaces
@@ -267,10 +271,10 @@ async function scanLibrary(files) {
     const folderName = segments.length > 1 ? segments[segments.length - 2].trim() : null;
     const folderKey = path.dirname(file);
 
-    // Strip cover/featured tags from the base before testing —
+    // Strip cover/featured/hero tags from the base before testing —
     // "IMG_9676-featured" should still be recognized as generic.
     const testBase = base
-      .replace(/[-_]*(?:coverart|cover|featured)[-_]*/gi, '')
+      .replace(/[-_]*(?:coverart|cover|featured|hero)[-_]*/gi, '')
       .trim();
 
     let title = titleFromName(base);
