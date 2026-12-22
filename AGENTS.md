@@ -12,7 +12,7 @@ owner rejected the single endless-scroll version.
 
 ## Non-negotiables
 1. **The photographs are the interface.** No UI element may compete with the images. Grid tiles are clean prints — no cards, borders, or shadows; the only permitted chrome is an 8px tile radius (`--radius: 8px`) and a title-only hover scrim (owner-approved).
-2. **Design system is fixed** (see `docs/KNOWLEDGE.md`). Tokens live in `src/styles/global.css`. `--font-heading` and `--font-body` are unified as Archivo; do not introduce new colors, fonts, or type treatments without updating the knowledge doc.
+2. **Design system is fixed** (see `docs/KNOWLEDGE.md`). Tokens live in `src/styles/global.css`. Headings are Bricolage Grotesque, body Public Sans, mono Monaspace Krypton — taken from the portfolio project, owner decision 2026-12; do not introduce new colors, fonts, or type treatments without updating the knowledge doc.
 3. **Folder structure IS the content model.** Categories come from folders under `src/photos/`, subcategories from subfolders, covers from `main` in the filename. Nothing in the site hardcodes a category name. Adding photos = adding files. Never edit a config to add content.
 4. **Zero required metadata.** EXIF is parsed from the file at build time (`exifr`). Titles fall back to
    the filename — or the containing folder when the filename is a camera default (`IMG_9092` → "Squirrel").

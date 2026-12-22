@@ -16,30 +16,30 @@ colors:
   darkroom-ink: "#ece7df"
 typography:
   display:
-    fontFamily: "Archivo, 'Helvetica Neue', Helvetica, sans-serif"
+    fontFamily: "Bricolage Grotesque, 'Helvetica Neue', Helvetica, sans-serif"
     fontSize: "clamp(2rem, 4vw, 3rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.025em"
   body:
-    fontFamily: "Archivo, 'Helvetica Neue', Helvetica, sans-serif"
+    fontFamily: "Public Sans, 'Helvetica Neue', Helvetica, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Archivo, 'Helvetica Neue', Helvetica, sans-serif"
+    fontFamily: "Public Sans, 'Helvetica Neue', Helvetica, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0.06em"
   wordmark:
-    fontFamily: "Archivo, 'Helvetica Neue', Helvetica, sans-serif"
+    fontFamily: "Bricolage Grotesque, 'Helvetica Neue', Helvetica, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0.08em"
   mono:
-    fontFamily: "'JetBrains Mono', 'SFMono-Regular', Menlo, monospace"
+    fontFamily: "'Monaspace Krypton', ui-monospace, 'SFMono-Regular', Menlo, monospace"
 rounded:
   print: "8px"
   capsule: "9999px"
@@ -162,15 +162,16 @@ mode. A light theme never lights the darkroom.
 
 ## Typography
 
-**Display Font:** Archivo (with 'Helvetica Neue', Helvetica, sans-serif)
-**Body Font:** Archivo — the same variable face; `--font-heading` and
-`--font-body` both point at `--font-sans` so the two can never drift
-**Label/Mono Font:** JetBrains Mono (EXIF, specs, counts, numbering)
+**Display Font:** Bricolage Grotesque (500/600 loaded; display lines ask for
+700 and the 600 face answers — closest match, no synthesis)
+**Body Font:** Public Sans (400–700)
+**Label/Mono Font:** Monaspace Krypton (EXIF, specs, counts, numbering)
 
-**Character:** One family does everything — display lines at 700, body at
-400, labels at 500 — so the geometry stays cohesive instead of editorially
-mixed. The mono face is the lab's readout: it appears only where a number
-or a measurement is being stated.
+**Character:** The set taken from the portfolio project (owner decision,
+2026-12): Bricolage carries the wall's headings, Public Sans the prose, and
+Monaspace stays the lab's readout — it appears only where a number or a
+measurement is being stated. All three self-hosted from @fontsource cuts
+imported in the layout; the Google Fonts CDN link is gone.
 
 ### Hierarchy
 

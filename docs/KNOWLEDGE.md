@@ -43,12 +43,14 @@ tokens and typefaces.
 - **Motion budget is a token, not a literal.** `--t-fast: .2s` for state changes,
   `--t-reveal: .6s` for the blur-up develop, `--t-hero: .85s` for the showcase.
   No duration is written inline.
-- **Typefaces:** Archivo is standardized as `--font-sans`, which `--font-heading`
-  and `--font-body` both point at — one definition, so the two can never drift — across all
-  headings and prose to maintain cohesive editorial geometry. JetBrains Mono is used for
-  EXIF, specs, numbering, and counts. The Google Fonts request asks Archivo as one variable
-  range `wght@400..700` — display lines set 700, and a subset that stops at 600 makes the
-  browser fake the bold. Nothing else may be requested and unused.
+- **Typefaces (owner decision, 2026-12):** taken from the portfolio project —
+  Bricolage Grotesque (500/600) leads the headings, Public Sans (400–700)
+  carries the prose, Monaspace Krypton (400/500) is the mono voice for
+  EXIF, specs, numbering and counts. All three are self-hosted from
+  `@fontsource` packages imported in the layout; the Google Fonts CDN link
+  is gone, so the site carries no third-party runtime dependency. Display
+  lines ask for 700 and the 600 face answers (closest match, no synthesis).
+  Nothing else may be requested and unused.
 - **Accent discipline:** `--accent` (graphite grey) appears only on
   active/hover/focus states. Never as decoration, never as hue-as-content.
 - **Tokens are the palette:** every UI element is built from the token set
@@ -142,6 +144,11 @@ tokens and typefaces.
 8. After adding files: `npm run build` (renditions regenerate only for what's new) and deploy. Nothing else.
 
 ## Decisions made (and why — don't re-litigate without a reason)
+- **Fonts from the portfolio project (owner decision, 2026-12):** the
+  gallery's type moved to the set the portfolio actually displays —
+  Bricolage Grotesque headings, Public Sans body, Monaspace Krypton mono —
+  self-hosted via @fontsource in the layout, Google Fonts CDN dropped. The
+  prior Archivo-everything + JetBrains Mono rule is replaced, not parked.
 - **Palette picker removed — light/dark only (owner decision, 2026-12):**
   the five-swatch picker (Graphite/Slate/Stone/Sage/Plum) was dropped; the
   owner is good with just light and dark. Graphite is the only accent set;

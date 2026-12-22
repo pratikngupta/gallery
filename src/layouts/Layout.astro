@@ -2,6 +2,16 @@
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+// Typefaces taken from the portfolio project (owner decision, 2026-12):
+// self-hosted @fontsource cuts, no CDN.
+import '@fontsource/bricolage-grotesque/500.css';
+import '@fontsource/bricolage-grotesque/600.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/500.css';
+import '@fontsource/public-sans/600.css';
+import '@fontsource/public-sans/700.css';
+import '@fontsource/monaspace-krypton/400.css';
+import '@fontsource/monaspace-krypton/500.css';
 import '../styles/global.css';
 
 export interface Props {
@@ -66,16 +76,8 @@ const {
         document.addEventListener('astro:after-swap', applyStoredTheme);
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Archivo carries every heading and every line of prose, so it is
-         requested as one variable range up to 700 — the display lines ask
-         for 700, and a subset that stops at 600 makes the browser fake the
-         bold. Fraunces was loaded and never used; it is dropped. -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Self-hosted typefaces: the @fontsource cuts imported above ship as
+         build assets, so the site carries no third-party runtime dependency. -->
     <!-- View Transitions are on by default in Astro 7; ClientRouter gives
          SPA-style navigation. Header and footer are pinned with
          transition:name + animate="none", and the wildcard rules in

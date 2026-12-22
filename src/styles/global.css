@@ -25,10 +25,14 @@
   --radius: 8px;         /* prints and everything flat on the wall */
   --radius-pill: 9999px; /* chips, badges, the archive CTA */
 
-  --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, sans-serif;
-  --font-heading: var(--font-sans);
+  /* Typefaces taken from the portfolio project (owner decision, 2026-12):
+     Bricolage Grotesque leads the headings, Public Sans carries the prose,
+     Monaspace Krypton the mono voice. Self-hosted via @fontsource in the
+     layout — no CDN. */
+  --font-sans: 'Public Sans', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-heading: 'Bricolage Grotesque', 'Helvetica Neue', Helvetica, sans-serif;
   --font-body: var(--font-sans);
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  --font-mono: 'Monaspace Krypton', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Motion budget: state changes, the blur-up develop, the hero crossfade.
      Navigation itself has no motion. */
