@@ -354,10 +354,13 @@ body {
    (the row has no room for them); desktop hides them (the links are already
    inline in the row). Flat, no shadow — chrome, not a print. */
 .site-menu {
-  /* Absolute inside the sticky header: hangs flush under the row whatever
-     its height — one line or two — with no measured offset to drift. */
-  position: absolute;
-  top: 100%;
+  /* Fixed, not absolute: an open popover lives in the top layer, where an
+     absolute panel's containing block is not the sticky header — `top: 100%`
+     measured itself one viewport-height down the document and the panel
+     floated mid-page (owner report, mobile). Fixed is unambiguous in the
+     top layer on every engine: --header-h puts it flush under the row. */
+  position: fixed;
+  top: var(--header-h);
   right: var(--gutter);
   /* the UA dialog sheet sets `inset: 0` — with left + width both set, an
      ignored `right` would pin the panel to the left edge, so clear it */
@@ -366,7 +369,7 @@ body {
   width: min(20rem, calc(100% - var(--gutter)));
   margin: 0;
   padding: 0;
-  max-height: calc(100dvh - 6.5rem);
+  max-height: calc(100dvh - var(--header-h) - 1rem);
   overflow-y: auto;
   border: 1px solid var(--frame);
   border-top: 0;
@@ -1756,6 +1759,12 @@ body {
    (wrap before shrinking) so nothing overflows the wall. After the 640
    block so these win at the narrowest widths. */
 @media (max-width: 360px) {
+  /* The row stacks below, so the panel's flush-under offset grows by one
+     wordmark line (the 44px trigger row does not scale). */
+  .site-header {
+    --header-h: calc(44px + 1.5rem + 1.25rem);
+  }
+
   .wordmark {
     font-size: 0.75rem;
   }
