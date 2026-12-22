@@ -17,32 +17,28 @@ filter chips, clean tiles with hover titles — while keeping the darkroom
 tokens and typefaces.
 
 ## Design system (the contract)
-- **Five palettes, two modes, one token set.** The wall can be **Graphite**
-  (the default), **Slate**, **Stone**, **Sage**, or **Plum**; dark is the default
-  mode and light is the alternate. `:root` in `src/styles/global.css` is the
-  source of truth: each palette is a block defining `--bg`, `--text`, `--accent`,
-  `--meta`, `--frame` for both modes (Graphite dark `#090909`, Slate dark
-  `#111827`, Stone dark `#1c1917`, Sage dark `#121714`, Plum dark `#18151f`).
+- **Two modes, one token set.** Dark is the default mode and light is the
+  alternate. `:root` in `src/styles/global.css` is the source of truth: one
+  graphite token block per mode defining `--bg`, `--text`, `--accent`,
+  `--meta`, `--frame` (dark `#090909`, light `#ffffff`).
   `--darkroom #0e0d0b` + `--darkroom-text` (the hero badge, the print scrim, the
-  zoom popover — dark in every palette and mode), `--radius: 8px` for prints and
+  zoom popover — dark in both modes), `--radius: 8px` for prints and
   `--radius-pill: 9999px` for chips, `--container: 1320px`, and `--gutter`,
   `--page-top`, `--page-bottom` as clamps so the page breathes at every width.
   The header is one row on every screen. On mobile: wordmark + a MENU
-  trigger opening a native `popover` dropdown that holds the nav links, the
-  five-swatch palette picker, and the theme toggle. On desktop (≥641px):
-  wordmark + inline nav links, and the appearance controls (palette picker +
-  theme toggle) sit directly in the row — there is no MENU trigger, because a
-  menu holding only the appearance controls was a false promise. (Owner:
-  the two-row phone header was dropped for this layout.) Like the theme
-  toggle, switching is
+  trigger opening a native `popover` dropdown that holds the nav links and
+  the theme toggle. On desktop (≥641px):
+  wordmark + inline nav links, and the theme toggle sit directly in the row —
+  there is no MENU trigger, because a menu holding only the appearance
+  control was a false promise. (Owner: the two-row phone header was dropped
+  for this layout.) The toggle is
   event-delegated, persisted in `localStorage`
-  (`darkroom-theme`, `darkroom-palette`), and reapplied by the inline head
+  (`darkroom-theme`), and reapplied by the inline head
   script on `astro:after-swap` — no flash, no first-paint drift.
-- **Contrast is measured, not assumed.** Every `--accent` measures at least
-  AA (4.5:1) against its own `--bg` — the weakest are Slate light (4.9:1) and
-  Sage light (5.0:1) — so `--accent-text` is simply `var(--accent)` in every
-  palette. Stone light's accent was nudged from `#997047` (4.2:1) to `#8a6441`
-  (5.2:1) to clear AA. Every `--meta` also measures at least 4.6:1 on its own
+- **Contrast is measured, not assumed.** The graphite accent measures at
+  least AA (4.5:1) against its own `--bg` in both modes (13.0:1 dark,
+  10.9:1 light), so `--accent-text` is simply `var(--accent)`. Every
+  `--meta` also measures at least 4.6:1 on its own
   background.
 - **Motion budget is a token, not a literal.** `--t-fast: .2s` for state changes,
   `--t-reveal: .6s` for the blur-up develop, `--t-hero: .85s` for the showcase.
@@ -53,11 +49,9 @@ tokens and typefaces.
   EXIF, specs, numbering, and counts. The Google Fonts request asks Archivo as one variable
   range `wght@400..700` — display lines set 700, and a subset that stops at 600 makes the
   browser fake the bold. Nothing else may be requested and unused.
-- **Accent discipline:** `--accent` appears only on active/hover/focus
-  states. Never as decoration. Each palette brings its own accent (Graphite
-  grey, Slate blue, Stone ochre, Sage green, Plum violet); the swatch dots in
-  the picker are the only place hue reads as content rather than state.
-- **Palette is the palette:** every UI element is built from the token set
+- **Accent discipline:** `--accent` (graphite grey) appears only on
+  active/hover/focus states. Never as decoration, never as hue-as-content.
+- **Tokens are the palette:** every UI element is built from the token set
   (`--bg`, `--text`, `--frame`, `--meta`, `--accent`) and its own inversion.
   The pill switcher and the archive CTA are ink-on-paper in dark mode and paper-on-ink
   in light mode, which is why they need no palette-specific hexes.
@@ -148,13 +142,18 @@ tokens and typefaces.
 8. After adding files: `npm run build` (renditions regenerate only for what's new) and deploy. Nothing else.
 
 ## Decisions made (and why — don't re-litigate without a reason)
+- **Palette picker removed — light/dark only (owner decision, 2026-12):**
+  the five-swatch picker (Graphite/Slate/Stone/Sage/Plum) was dropped; the
+  owner is good with just light and dark. Graphite is the only accent set;
+  the `data-palette` attribute, the slate/stone/sage/plum token blocks, the
+  `.palette-dot` CSS and the picker JS were deleted, not parked.
 - **Dropdown menu on mobile, inline appearance controls on desktop (owner
   decision, 2026-02, iterated to final form):** the owner dropped the
   two-row phone header. First final: a MENU text trigger at every width (no
   icon chrome — the site's letter-spaced caps carry it). Owner follow-up:
   on desktop the hamburger only held the appearance controls (the nav links
   were already inline in the row), which was a false promise — so at ≥641px
-  the MENU trigger is hidden and the palette picker + theme toggle sit
+  the MENU trigger is hidden and the theme toggle sits
   directly in the header row (`.header-appearance`, one component with the
   in-menu copy, `src/components/AppearanceControls.astro`). Mobile is
   unchanged: the native `popover` menu is a **right-anchored panel**,

@@ -57,8 +57,8 @@ product and every pixel of interface is budgeted against it.
 ## Capabilities and Constraints
 - Static Astro 7 site; SPA-style navigation via `ClientRouter` + View
   Transitions; no framework JS, no server, no CMS.
-- **The design contract lives in `docs/KNOWLEDGE.md`** (tokens, five
-  palettes × dark/light, accent discipline, motion budget, accessibility)
+- **The design contract lives in `docs/KNOWLEDGE.md`** (tokens, two modes
+  with a graphite accent, accent discipline, motion budget, accessibility)
   with `docs/PLAN.md` carrying the avoid list. Any layout/spacing/type
   change must be checked against them before it ships.
 - **Canonical contact is `pratikngupta@outlook.com`** (owner-confirmed
@@ -102,8 +102,8 @@ product and every pixel of interface is budgeted against it.
 
 ## Accessibility & Inclusion
 - Contrast is measured, not assumed: every accent and meta color meets AA
-  (≥4.5:1) on its own background in every palette and mode.
+  (≥4.5:1) on its own background in both modes.
 - Keyboard: Tab reaches every interactive element; focus rings are visible;
   the zoom popover is operable without a mouse.
 - `prefers-reduced-motion` is respected in both CSS and JS.
-- Both themes (dark and light) are first-class in all five palettes.
+- Both themes (dark and light) are first-class; the graphite accent carries both.

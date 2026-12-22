@@ -1,15 +1,15 @@
 /* ————————————————————————————————————————————————
    The Darkroom — design tokens
-   Five palettes, two modes. Every element is built from the
+   Two modes. Every element is built from the
    token set (--bg, --text, --meta, --frame, --accent) and its
-   own inversions, so a palette is nothing but a token block.
+   own inversions.
    Dark is the default; the accent is spent on state only.
-   Each accent measures at least AA (4.5:1) against its own
+   The accent measures at least AA (4.5:1) against its own
    background, so --accent-text is simply the accent.
    ———————————————————————————————————————————————— */
 
 :root {
-  /* Default palette: Graphite, dark mode. */
+  /* Graphite, dark mode. */
   --bg: #090909;
   --text: #f5f5f5;
   --accent: #d4d4d4; /* 13.0:1 */
@@ -18,7 +18,7 @@
   --frame: #303030;
 
   /* The darkroom: the hero badge, the print scrim, the zoom popover. Always
-     dark, in both themes and every palette. */
+     dark, in both themes. */
   --darkroom: #0e0d0b;
   --darkroom-text: #ece7df;
 
@@ -49,75 +49,6 @@
   --accent: #404040; /* 10.9:1 */
   --meta: #666666; /* 5.7:1 */
   --frame: #e5e5e5;
-}
-
-/* ——— Slate: cool blue-grey, the aviation wall ——— */
-:root[data-palette='slate'] {
-  --bg: #111827;
-  --text: #f8fafc;
-  --accent: #60a5fa; /* 6.3:1 */
-  --meta: #94a3b8; /* 5.3:1 */
-  --frame: #374151;
-}
-
-:root[data-palette='slate'][data-theme='light'] {
-  --bg: #f8fafc;
-  --text: #0f172a;
-  --accent: #2563eb; /* 4.9:1 */
-  --meta: #64748b; /* 4.9:1 */
-  --frame: #e2e8f0;
-}
-
-/* ——— Stone: muted warm neutral, the lightest of the warm set ——— */
-:root[data-palette='stone'] {
-  --bg: #1c1917;
-  --text: #f5f0e8;
-  --accent: #c4a484; /* 7.7:1 */
-  --meta: #a8a29e; /* 7.6:1 */
-  --frame: #44403c;
-}
-
-:root[data-palette='stone'][data-theme='light'] {
-  --bg: #faf7f2;
-  --text: #292524;
-  /* Nudged from #997047 (4.2:1) so the accent passes AA on paper. */
-  --accent: #8a6441; /* 5.2:1 */
-  --meta: #78716c; /* 4.9:1 */
-  --frame: #e7e0d7;
-}
-
-/* ——— Sage: nature wall, subtle green undertone ——— */
-:root[data-palette='sage'] {
-  --bg: #121714;
-  --text: #e8ede6;
-  --accent: #87a991; /* 7.1:1 */
-  --meta: #a6b5aa; /* 8.5:1 */
-  --frame: #344238;
-}
-
-:root[data-palette='sage'][data-theme='light'] {
-  --bg: #f5f8f4;
-  --text: #1c3024;
-  --accent: #427a54; /* 5.0:1 */
-  --meta: #607467; /* 4.6:1 */
-  --frame: #dae5da;
-}
-
-/* ——— Plum: the editorial, premium-print wall ——— */
-:root[data-palette='plum'] {
-  --bg: #18151f;
-  --text: #f4eff8;
-  --accent: #b5a0d0; /* 7.7:1 */
-  --meta: #aaa0b4; /* 7.4:1 */
-  --frame: #41374c;
-}
-
-:root[data-palette='plum'][data-theme='light'] {
-  --bg: #faf7fc;
-  --text: #2d2235;
-  --accent: #76559b; /* 5.8:1 */
-  --meta: #776b80; /* 4.9:1 */
-  --frame: #e8dff0;
 }
 
 /* ——— base ——— */
@@ -396,11 +327,11 @@ body {
 .menu-trigger[aria-expanded='true'] {
   color: var(--text);
 }
-/* Appearance controls (palette dots + theme toggle): one component, two
-   homes. Desktop: they sit in the header row itself — there is no
-   hamburger, because a menu holding only the appearance controls was a
-   false promise. Mobile: they live inside the MENU popover, which also
-   carries the page links. */
+/* Appearance controls (theme toggle): one component, two homes.
+   Desktop: it sits in the header row itself — there is no hamburger,
+   because a menu holding only the appearance control was a false
+   promise. Mobile: it lives inside the MENU popover, which also carries
+   the page links. */
 .header-appearance {
   display: none;
 }
@@ -413,11 +344,6 @@ body {
   }
   .menu-trigger {
     display: none;
-  }
-  /* Row context: tighter dot hit areas than the menu's, so the row fits
-     641–700px viewports (the dots themselves stay 14px). */
-  .header-appearance .palette-dot {
-    width: 1.75rem;
   }
 }
 
@@ -506,60 +432,6 @@ body {
 
 :root[data-theme='light'] .theme-icon--moon {
   display: block;
-}
-
-/* ——— palette picker ——— */
-/* Five quiet swatch dots in the dropdown menu: each paints the accent of its
-   palette, so the picker previews the wall before you pick it. Fixed identity
-   dots keep the picker readable the same way in every palette. The swatch is
-   a target, not the target: 44px-tall hit areas around a 12px identity dot. */
-.palette-picker {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.palette-dot {
-  width: 2.25rem;
-  height: 2.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.palette-dot span {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--dot, var(--meta));
-  opacity: 0.65;
-  transition: opacity var(--t-fast) ease, transform var(--t-fast) ease;
-}
-
-.palette-dot:hover span {
-  opacity: 0.85;
-  transform: scale(1.1);
-}
-
-.palette-dot[aria-pressed='true'] span {
-  opacity: 1;
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--dot);
-}
-
-.palette-dot[data-palette='graphite'] {
-  --dot: #d4d4d4;
-}
-.palette-dot[data-palette='slate'] {
-  --dot: #60a5fa;
-}
-.palette-dot[data-palette='stone'] {
-  --dot: #c4a484;
-}
-.palette-dot[data-palette='sage'] {
-  --dot: #87a991;
-}
-.palette-dot[data-palette='plum'] {
-  --dot: #b5a0d0;
 }
 
 /* Desktop: the menu hangs off the right edge, flush with the container the
