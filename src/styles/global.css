@@ -428,8 +428,10 @@ body {
    (the row has no room for them); desktop hides them (the links are already
    inline in the row). Flat, no shadow — chrome, not a print. */
 .site-menu {
-  position: fixed;
-  top: var(--header-h);
+  /* Absolute inside the sticky header: hangs flush under the row whatever
+     its height — one line or two — with no measured offset to drift. */
+  position: absolute;
+  top: 100%;
   right: var(--gutter);
   /* the UA dialog sheet sets `inset: 0` — with left + width both set, an
      ignored `right` would pin the panel to the left edge, so clear it */
@@ -438,7 +440,7 @@ body {
   width: min(20rem, calc(100% - var(--gutter)));
   margin: 0;
   padding: 0;
-  max-height: calc(100dvh - var(--header-h));
+  max-height: calc(100dvh - 6.5rem);
   overflow-y: auto;
   border: 1px solid var(--frame);
   border-top: 0;
@@ -709,6 +711,11 @@ body {
 .hero-bar-link {
   color: var(--text);
   font-weight: 500;
+  /* the bar is the hero's only keyboard stop on touch — give it a real
+     hit height without adding visual chrome */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   transition: color var(--t-fast) ease;
 }
 
@@ -806,6 +813,18 @@ body {
 
 .hero-arrow--next {
   right: clamp(0.5rem, 2vw, 1rem);
+}
+
+/* The circle stays visually quiet on phones; the tap target stays 44px —
+   the hit area is added invisibly, the same trick the dots use. */
+.hero-arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 @media (hover: hover) {
@@ -1006,6 +1025,7 @@ body {
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
 .featured-sub {
@@ -1628,6 +1648,7 @@ body {
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.1;
+  overflow-wrap: break-word;
   margin-top: 0.35rem;
 }
 
@@ -1639,17 +1660,12 @@ body {
 
 .gallery-portal-grid {
   display: grid;
-  /* --portal-cols comes from the folder scan: the row length follows the
-     number of collections, nothing here assumes four. */
-  grid-template-columns: repeat(var(--portal-cols, 4), 1fr);
+  /* auto-fit, not a counted template: the columns follow the room, so a
+     library of five collections sits in one row at desktop width instead
+     of leaving a lone print on a second row. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 1.5rem;
   margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-@media (max-width: 1024px) {
-  .gallery-portal-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 480px) {
@@ -1694,6 +1710,7 @@ body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0 0.15rem;
 }
@@ -1796,7 +1813,13 @@ body {
   }
 
   .hero-headline {
-    font-size: clamp(2rem, 8.5vw, 2.75rem);
+    /* px cap, not rem: identical at a 16px root, but under enlarged
+       default type the cap stops doubling and the longest word still
+       fits the 320px wall (WCAG reflow). */
+    font-size: clamp(2rem, 8.5vw, 44px);
+    /* a word longer than the 320px column breaks rather than scrolling
+       the wall sideways; at real type sizes nothing ever breaks */
+    overflow-wrap: break-word;
     letter-spacing: -0.025em;
     line-height: 1.08;
   }
@@ -1842,5 +1865,25 @@ body {
 
   .series-nav {
     margin-top: 2rem;
+  }
+}
+
+/* ——— 360px and below ——— */
+/* With enlarged default type the rem-based gutters double and the header
+   row can no longer hold wordmark + MENU on one line: stack the group
+   (wrap before shrinking) so nothing overflows the wall. After the 640
+   block so these win at the narrowest widths. */
+@media (max-width: 360px) {
+  .wordmark {
+    font-size: 0.75rem;
+  }
+
+  .site-header-inner {
+    grid-template-columns: 1fr;
+    row-gap: 0.1rem;
+  }
+
+  .menu-trigger {
+    justify-self: start;
   }
 }
