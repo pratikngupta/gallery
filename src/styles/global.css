@@ -611,6 +611,16 @@ body {
   max-width: 54ch;
 }
 
+/* The contract wants the work leading from the first viewport: on short
+   desktops the 3:2 box would push the print — and its controls — below
+   the fold, so the showcase yields height. The image crops, not the
+   page. Tall viewports are untouched (the cap never binds). */
+@media (min-width: 641px) {
+  .hero-showcase {
+    max-height: 58vh;
+  }
+}
+
 /* Featured photo showcase with fixed 3:2 photography aspect ratio */
 .hero-showcase {
   position: relative;
