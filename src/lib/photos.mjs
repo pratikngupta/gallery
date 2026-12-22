@@ -16,11 +16,11 @@ import exifr from 'exifr';
 // module for the page build and rewrites import.meta.url, which would send
 // the scanner looking in the wrong place. Astro always runs from the root.
 export const PHOTOS_DIR = path.resolve(process.cwd(), 'src/photos');
-const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
+export const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 const CATCH_ALL = 'field-notes';
 // Camera-default filenames carry no meaning ("IMG_9092"); for those the
 // folder a print lives in becomes the title ("Squirrel").
-const GENERIC_NAME = /^(?:img|dsc|pxl|pict|photo|image)[-_]?\d+$/i;
+export const GENERIC_NAME = /^(?:img|dsc|pxl|pict|photo|image)[-_]?\d+$/i;
 
 async function imageFiles(dir) {
   let entries = [];

@@ -4,3 +4,4 @@ dist/
 public/renditions/
 .DS_Store
 npm-debug.log*
+.taste-skill/
