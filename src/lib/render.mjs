@@ -15,9 +15,6 @@ export function withUrls(p) {
   };
 }
 
-export const exifLine = (ex) =>
-  ex ? [ex.lens, ex.focal, ex.aperture, ex.shutter, ex.iso].filter(Boolean) : [];
-
 // The hero showcase is decided by the library, not by the code: a photo with
 // "hero" in the filename lands in the showcase, capped at 6. With no hero
 // photos, the showcase is each collection's cover, in collection order.
